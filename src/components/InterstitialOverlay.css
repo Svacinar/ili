@@ -1,0 +1,49 @@
+.interstitial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #0A0A0A;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.interstitial-overlay.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.interstitial-image {
+  max-width: 90%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.interstitial-text {
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  padding: 2rem;
+  line-height: 1.6;
+}
+
+.interstitial-hint {
+  position: absolute;
+  bottom: 3rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.05em;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
