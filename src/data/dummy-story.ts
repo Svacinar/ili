@@ -82,8 +82,8 @@ export const dummyStory: Story = {
         },
       ],
       interstitial: {
-        type: "image",
-        content: "/assets/images/interstitial-1.jpg",
+        type: "text",
+        content: "The door closed behind you. The lighthouse breathed.",
         duration: 6,
         atmosphere: {
           backgroundColor: "#000000",
