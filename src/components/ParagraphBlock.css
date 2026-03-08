@@ -1,0 +1,14 @@
+.paragraph-block {
+  padding: 2rem 1.5rem;
+  font-size: 1.375rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.25);
+  transition: color 0.4s ease, opacity 0.4s ease;
+  min-height: 30vh;
+  display: flex;
+  align-items: center;
+}
+
+.paragraph-block.active {
+  color: rgba(255, 255, 255, 0.95);
+}
