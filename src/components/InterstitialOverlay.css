@@ -58,6 +58,26 @@
   transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
 }
 
+/* ── Animated scene canvas ──────────────────────────────────────────────── */
+.interstitial-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.interstitial-scene.visible {
+  opacity: 1;
+}
+
+.interstitial-scene.exiting {
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+}
+
 /* ── Light burst ─────────────────────────────────────────────────────────── */
 .interstitial-lightburst {
   position: absolute;
@@ -149,6 +169,12 @@
 .interstitial-content.exiting {
   opacity: 0;
   transition: opacity 0.3s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* When overlaid on an animated scene, position text in the lower-center */
+.interstitial-content--scene {
+  justify-content: flex-end;
+  padding-bottom: 18vh;
 }
 
 /* ── Text — word-by-word reveal ──────────────────────────────────────────── */

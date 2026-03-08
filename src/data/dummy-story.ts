@@ -82,9 +82,9 @@ export const dummyStory: Story = {
         },
       ],
       interstitial: {
-        type: "text",
-        content: "The door closed behind you. The lighthouse breathed.",
-        duration: 6,
+        type: "animated",
+        content: "lighthouse|The door closed behind you. The lighthouse breathed.",
+        duration: 8,
         atmosphere: {
           backgroundColor: "#000000",
           opacity: 1,
@@ -184,13 +184,13 @@ export const dummyStory: Story = {
         },
       ],
       interstitial: {
-        type: "text",
-        content: "You climbed toward the light.",
-        duration: 5,
+        type: "animated",
+        content: "ascent|You climbed toward the light.",
+        duration: 7,
         atmosphere: {
           backgroundColor: "#000000",
           opacity: 1,
-          transition: 0.8,
+          transition: 1,
         },
       },
     },
