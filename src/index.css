@@ -7,12 +7,14 @@
 html, body, #root {
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Satoshi", "SF Pro Display", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   background: #0A0A0A;
   color: white;
   overscroll-behavior: none;
