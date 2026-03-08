@@ -1,5 +1,6 @@
-import { Effect, Atmosphere, TextStyle } from "../types";
-import { playSfx, playMusic, crossfadeMusic, fadeOutAndStop, MusicHandle } from "../audio/audioEngine";
+import type { Effect, Atmosphere, TextStyle } from "../types";
+import { playSfx, playMusic, crossfadeMusic, fadeOutAndStop } from "../audio/audioEngine";
+import type { MusicHandle } from "../audio/audioEngine";
 
 interface EffectContext {
   setAtmosphere: (atm: Atmosphere) => void;

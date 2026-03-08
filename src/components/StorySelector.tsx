@@ -1,4 +1,4 @@
-import { Story } from "../types";
+import type { Story } from "../types";
 import { ensureResumed, preloadSounds } from "../audio/audioEngine";
 import { useState } from "react";
 import "./StorySelector.css";

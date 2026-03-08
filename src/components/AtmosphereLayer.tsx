@@ -1,4 +1,4 @@
-import { Atmosphere } from "../types";
+import type { Atmosphere } from "../types";
 import "./AtmosphereLayer.css";
 
 interface Props {

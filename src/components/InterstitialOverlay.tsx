@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { Interstitial } from "../types";
+import type { Interstitial } from "../types";
 import "./InterstitialOverlay.css";
 
 interface Props {

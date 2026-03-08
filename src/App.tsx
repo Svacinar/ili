@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Story } from "./types";
+import type { Story } from "./types";
 import { dummyStory } from "./data/dummy-story";
 import { StorySelector } from "./components/StorySelector";
 import { ReadingExperience } from "./components/ReadingExperience";

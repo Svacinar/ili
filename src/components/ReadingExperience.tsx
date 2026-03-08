@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Story, Atmosphere, Interstitial, Effect } from "../types";
-import { playMusic, MusicHandle } from "../audio/audioEngine";
+import type { Story, Atmosphere, Interstitial, Effect } from "../types";
+import { playMusic } from "../audio/audioEngine";
+import type { MusicHandle } from "../audio/audioEngine";
 import { runEffects } from "../effects/effectRunner";
 import { AtmosphereLayer } from "./AtmosphereLayer";
 import { ParagraphBlock } from "./ParagraphBlock";
