@@ -13,7 +13,7 @@ export function InterstitialOverlay({ interstitial, onDismiss }: Props) {
 
   const dismiss = useCallback(() => {
     setExiting(true);
-    setTimeout(onDismiss, 500); // wait for exit animation
+    setTimeout(onDismiss, 700); // wait for exit animation to complete
   }, [onDismiss]);
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function InterstitialOverlay({ interstitial, onDismiss }: Props) {
   }, [interstitial, dismiss]);
 
   const handleTap = () => {
-    if (!interstitial.duration) {
+    if (!exiting) {
       dismiss();
     }
   };
