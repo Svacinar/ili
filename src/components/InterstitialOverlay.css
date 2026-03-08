@@ -6,45 +6,141 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: #0A0A0A;
-  opacity: 0;
-  transform: scale(0.95);
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.0);
   pointer-events: none;
 }
 
-.interstitial-overlay.visible {
+/* Background layer - fades in first */
+.interstitial-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #0A0A0A;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.interstitial-overlay.visible .interstitial-bg {
+  opacity: 1;
+}
+
+/* Radial glow behind content */
+.interstitial-glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease 0.2s;
+}
+
+.interstitial-overlay.visible .interstitial-glow {
+  opacity: 1;
+}
+
+/* Content wrapper - scales up with spring bounce */
+.interstitial-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.4s ease 0.2s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+}
+
+.interstitial-overlay.visible .interstitial-content {
   opacity: 1;
   transform: scale(1);
   pointer-events: auto;
 }
 
+/* Exit state */
+.interstitial-overlay.exiting .interstitial-content {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.interstitial-overlay.exiting .interstitial-bg {
+  opacity: 0;
+  transition: opacity 0.3s ease 0.2s;
+}
+
+.interstitial-overlay.visible {
+  pointer-events: auto;
+}
+
+/* Image interstitials - Ken Burns effect */
 .interstitial-image {
   max-width: 90%;
   max-height: 70vh;
   object-fit: contain;
+  animation: ken-burns 8s ease-in-out forwards;
 }
 
+@keyframes ken-burns {
+  from {
+    transform: scale(1.0);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* Text interstitials - clip-path reveal */
 .interstitial-text {
   font-size: 1.75rem;
-  font-weight: 300;
+  font-weight: 200;
   color: rgba(255, 255, 255, 0.9);
   text-align: center;
   padding: 2rem;
   line-height: 1.6;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  clip-path: inset(0 100% 0 0);
+  animation: text-reveal 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s forwards;
 }
 
+@keyframes text-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+/* Tap to continue hint - fades in after delay, floats upward */
 .interstitial-hint {
   position: absolute;
   bottom: 3rem;
   font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.3);
   letter-spacing: 0.05em;
-  animation: pulse 3s ease-in-out infinite;
+  opacity: 0;
+  animation: hint-appear 0.8s ease 2s forwards, hint-float 3s ease-in-out 2s infinite;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.5; }
+@keyframes hint-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hint-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }

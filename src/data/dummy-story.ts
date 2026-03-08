@@ -14,7 +14,7 @@ export const dummyStory: Story = {
       atmosphere: {
         backgroundColor: "#0a0c10",
         opacity: 1,
-        transition: 2000,
+        transition: 2,
       },
       paragraphs: [
         {
@@ -43,13 +43,13 @@ export const dummyStory: Story = {
           text: "At the base of the cliff, the rocks formed a natural causeway. The tide was retreating, leaving dark mirrors of trapped water that reflected a sky you did not quite recognise.",
           timers: [
             {
-              delay: 3000,
+              delay: 3,
               effects: [
                 {
                   type: "atmosphere",
                   atmosphere: {
                     backgroundColor: "#06080d",
-                    transition: 4000,
+                    transition: 4,
                   },
                 },
               ],
@@ -76,7 +76,7 @@ export const dummyStory: Story = {
             {
               type: "stopSound",
               src: "/assets/audio/sfx-wind.mp3",
-              fadeOut: 2000,
+              fadeOut: 2,
             },
           ],
         },
@@ -84,11 +84,11 @@ export const dummyStory: Story = {
       interstitial: {
         type: "image",
         content: "/assets/images/interstitial-1.jpg",
-        duration: 3000,
+        duration: 3,
         atmosphere: {
           backgroundColor: "#000000",
           opacity: 1,
-          transition: 1000,
+          transition: 1,
         },
       },
     },
@@ -100,7 +100,7 @@ export const dummyStory: Story = {
       atmosphere: {
         backgroundColor: "#1a1410",
         opacity: 1,
-        transition: 2000,
+        transition: 2,
       },
       paragraphs: [
         {
@@ -110,7 +110,7 @@ export const dummyStory: Story = {
             {
               type: "changeMusic",
               src: "/assets/audio/theme-warm.mp3",
-              crossfade: 3000,
+              crossfade: 3,
             },
           ],
         },
@@ -153,13 +153,13 @@ export const dummyStory: Story = {
           text: "You closed the logbook. The chime of the mechanism above shifted\u2014a half-tone higher, as though acknowledging your presence. Through the narrow window, the last sliver of sun bled out along the horizon.",
           timers: [
             {
-              delay: 2000,
+              delay: 2,
               effects: [
                 {
                   type: "atmosphere",
                   atmosphere: {
                     backgroundColor: "#0d0a06",
-                    transition: 3000,
+                    transition: 3,
                   },
                 },
               ],
@@ -186,11 +186,11 @@ export const dummyStory: Story = {
       interstitial: {
         type: "text",
         content: "You climbed toward the light.",
-        duration: 2500,
+        duration: 2.5,
         atmosphere: {
           backgroundColor: "#000000",
           opacity: 1,
-          transition: 800,
+          transition: 0.8,
         },
       },
     },
@@ -202,7 +202,7 @@ export const dummyStory: Story = {
       atmosphere: {
         backgroundColor: "#0c0e14",
         opacity: 1,
-        transition: 2000,
+        transition: 2,
       },
       paragraphs: [
         {
@@ -212,7 +212,7 @@ export const dummyStory: Story = {
             {
               type: "changeMusic",
               src: "/assets/audio/theme-dark.mp3",
-              crossfade: 4000,
+              crossfade: 4,
             },
             {
               type: "playSound",
@@ -233,7 +233,7 @@ export const dummyStory: Story = {
               type: "atmosphere",
               atmosphere: {
                 backgroundColor: "#04060c",
-                transition: 3000,
+                transition: 3,
               },
             },
             { type: "haptic", pattern: "light" },
@@ -258,14 +258,14 @@ export const dummyStory: Story = {
           ],
           timers: [
             {
-              delay: 2500,
+              delay: 2.5,
               effects: [
                 {
                   type: "atmosphere",
                   atmosphere: {
                     backgroundColor: "#12141e",
                     opacity: 1,
-                    transition: 2000,
+                    transition: 2,
                   },
                 },
                 {
@@ -287,7 +287,7 @@ export const dummyStory: Story = {
             {
               type: "stopSound",
               src: "/assets/audio/sfx-tension.mp3",
-              fadeOut: 3000,
+              fadeOut: 3,
             },
             {
               type: "playSound",
@@ -309,7 +309,7 @@ export const dummyStory: Story = {
               atmosphere: {
                 backgroundColor: "#0a0c10",
                 opacity: 1,
-                transition: 4000,
+                transition: 4,
               },
             },
             { type: "haptic", pattern: "medium" },
@@ -318,12 +318,12 @@ export const dummyStory: Story = {
             {
               type: "stopSound",
               src: "/assets/audio/sfx-wind.mp3",
-              fadeOut: 4000,
+              fadeOut: 4,
             },
             {
               type: "changeMusic",
               src: "/assets/audio/theme-dark.mp3",
-              crossfade: 5000,
+              crossfade: 5,
             },
           ],
         },

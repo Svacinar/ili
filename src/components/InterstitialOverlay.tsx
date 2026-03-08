@@ -9,9 +9,10 @@ interface Props {
 
 export function InterstitialOverlay({ interstitial, onDismiss }: Props) {
   const [visible, setVisible] = useState(false);
+  const [exiting, setExiting] = useState(false);
 
   const dismiss = useCallback(() => {
-    setVisible(false);
+    setExiting(true);
     setTimeout(onDismiss, 500); // wait for exit animation
   }, [onDismiss]);
 
@@ -30,23 +31,32 @@ export function InterstitialOverlay({ interstitial, onDismiss }: Props) {
     }
   };
 
+  const overlayClass = [
+    "interstitial-overlay",
+    visible ? "visible" : "",
+    exiting ? "exiting" : "",
+  ].filter(Boolean).join(" ");
+
   return (
-    <div
-      className={`interstitial-overlay ${visible ? "visible" : ""}`}
-      onClick={handleTap}
-      style={interstitial.atmosphere ? {
-        backgroundColor: interstitial.atmosphere.backgroundColor,
-      } : undefined}
-    >
-      {interstitial.type === "image" && (
-        <img src={interstitial.content} alt="" className="interstitial-image" />
-      )}
-      {interstitial.type === "text" && (
-        <p className="interstitial-text">{interstitial.content}</p>
-      )}
-      {!interstitial.duration && (
-        <span className="interstitial-hint">Tap to continue</span>
-      )}
+    <div className={overlayClass} onClick={handleTap}>
+      <div
+        className="interstitial-bg"
+        style={interstitial.atmosphere ? {
+          backgroundColor: interstitial.atmosphere.backgroundColor,
+        } : undefined}
+      />
+      <div className="interstitial-glow" />
+      <div className="interstitial-content">
+        {interstitial.type === "image" && (
+          <img src={interstitial.content} alt="" className="interstitial-image" />
+        )}
+        {interstitial.type === "text" && (
+          <p className="interstitial-text">{interstitial.content}</p>
+        )}
+        {!interstitial.duration && (
+          <span className="interstitial-hint">Tap to continue</span>
+        )}
+      </div>
     </div>
   );
 }

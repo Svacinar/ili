@@ -6,6 +6,7 @@ import { runEffects } from "../effects/effectRunner";
 import { AtmosphereLayer } from "./AtmosphereLayer";
 import { ParagraphBlock } from "./ParagraphBlock";
 import { InterstitialOverlay } from "./InterstitialOverlay";
+import { ChapterHeader } from "./ChapterHeader";
 import "./ReadingExperience.css";
 
 interface Props {
@@ -200,19 +201,22 @@ export function ReadingExperience({ story, onBack }: Props) {
       >
         <div className="reading-spacer" />
 
-        {scrollerReady && story.chapters.map((chapter) =>
-          chapter.paragraphs.map((paragraph) => (
-            <ParagraphBlock
-              key={paragraph.id}
-              paragraph={paragraph}
-              isActive={activeParagraph === paragraph.id}
-              scroller={scrollRef.current}
-              onEnterViewport={handleEnterViewport}
-              onExitViewport={handleExitViewport}
-              onEffects={handleEffects}
-            />
-          )),
-        )}
+        {scrollerReady && story.chapters.map((chapter, chapterIndex) => (
+          <div key={chapter.id}>
+            <ChapterHeader number={chapterIndex + 1} title={chapter.title} />
+            {chapter.paragraphs.map((paragraph) => (
+              <ParagraphBlock
+                key={paragraph.id}
+                paragraph={paragraph}
+                isActive={activeParagraph === paragraph.id}
+                scroller={scrollRef.current}
+                onEnterViewport={handleEnterViewport}
+                onExitViewport={handleExitViewport}
+                onEffects={handleEffects}
+              />
+            ))}
+          </div>
+        ))}
 
         <div className="reading-spacer" />
       </div>
