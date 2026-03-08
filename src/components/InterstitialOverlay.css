@@ -1,5 +1,9 @@
-/* Interstitial — simple, cinematic, smooth */
+/* ═══════════════════════════════════════════════════════════════════════════
+   Interstitial Overlay — Epic Cinematic Edition
+   Particles · Light Burst · Staggered Word Reveal
+   ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ── Root overlay ────────────────────────────────────────────────────────── */
 .interstitial-overlay {
   position: fixed;
   inset: 0;
@@ -9,19 +13,20 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .interstitial-overlay.visible {
   pointer-events: auto;
 }
 
-/* Full-screen background */
+/* ── Black background ────────────────────────────────────────────────────── */
 .interstitial-bg {
   position: absolute;
   inset: 0;
   background-color: #000000;
   opacity: 0;
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .interstitial-overlay.visible .interstitial-bg {
@@ -30,32 +35,100 @@
 
 .interstitial-overlay.exiting .interstitial-bg {
   opacity: 0;
-  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.9s;
 }
 
-/* Subtle ambient glow */
-.interstitial-glow {
+/* ── Particle canvas ─────────────────────────────────────────────────────── */
+.interstitial-particles {
   position: absolute;
-  inset: -20%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.06) 0%,
-    transparent 60%
-  );
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
-  transition: opacity 1.2s ease 0.4s;
+  transition: opacity 1.0s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
 }
 
-.interstitial-overlay.visible .interstitial-glow {
+.interstitial-particles.visible {
   opacity: 1;
 }
 
-.interstitial-overlay.exiting .interstitial-glow {
+.interstitial-particles.exiting {
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.5s;
 }
 
-/* Content — one smooth motion */
+/* ── Light burst ─────────────────────────────────────────────────────────── */
+.interstitial-lightburst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vmax;
+  height: 100vmax;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.interstitial-lightburst.visible {
+  opacity: 1;
+}
+
+.interstitial-lightburst.exiting {
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.lightburst-core {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 215, 120, 0.15) 0%,
+    rgba(255, 195, 80, 0.08) 20%,
+    rgba(255, 170, 50, 0.03) 40%,
+    transparent 65%
+  );
+  animation: lightburst-breathe 3.5s ease-in-out infinite;
+}
+
+.lightburst-ring {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 230, 170, 0.12) 0%,
+    rgba(255, 210, 130, 0.05) 30%,
+    transparent 60%
+  );
+  animation: lightburst-pulse 2.8s ease-in-out infinite 0.5s;
+}
+
+@keyframes lightburst-breathe {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.0);
+    opacity: 1;
+  }
+}
+
+@keyframes lightburst-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* ── Content container ───────────────────────────────────────────────────── */
 .interstitial-content {
   position: relative;
   z-index: 1;
@@ -64,70 +137,107 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 100%;
+  padding: 0 2rem;
   opacity: 0;
-  transform: scale(0.92) translateY(12px);
-  transition:
-    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.3s,
-    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.interstitial-overlay.visible .interstitial-content {
+.interstitial-content.visible {
   opacity: 1;
-  transform: scale(1) translateY(0);
 }
 
-.interstitial-overlay.exiting .interstitial-content {
+.interstitial-content.exiting {
   opacity: 0;
-  transform: scale(0.96) translateY(-8px);
-  transition:
-    opacity 0.35s cubic-bezier(0.4, 0, 0.6, 1),
-    transform 0.35s cubic-bezier(0.4, 0, 0.6, 1);
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.6, 1);
 }
 
-/* Image — slow Ken Burns zoom */
-.interstitial-image {
+/* ── Text — word-by-word reveal ──────────────────────────────────────────── */
+.interstitial-text {
+  font-size: 2rem;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  max-width: 650px;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35em;
+}
+
+.interstitial-word {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.8) translateY(8px);
+  animation: word-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  text-shadow:
+    0 0 30px rgba(255, 210, 120, 0.3),
+    0 0 60px rgba(255, 195, 80, 0.1);
+}
+
+@keyframes word-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(8px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ── Image — Ken Burns with glow ─────────────────────────────────────────── */
+.interstitial-image-wrap {
+  position: relative;
   max-width: 90%;
   max-height: 70vh;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow:
+    0 0 60px rgba(255, 210, 120, 0.15),
+    0 0 120px rgba(255, 195, 80, 0.05);
+}
+
+.interstitial-image {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  animation: ken-burns 10s ease-in-out forwards;
+  animation: ken-burns 12s ease-in-out forwards;
 }
 
 @keyframes ken-burns {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.1);
+  }
 }
 
-/* Text — simple fade-in, no gimmicks */
-.interstitial-text {
-  font-size: 1.75rem;
-  font-weight: 200;
-  color: rgba(255, 255, 255, 0.85);
-  text-align: center;
-  padding: 2rem 3rem;
-  line-height: 1.7;
-  letter-spacing: 0.02em;
-  max-width: 600px;
-}
-
-/* Hint — appears after a pause, floats gently */
+/* ── Tap hint ────────────────────────────────────────────────────────────── */
 .interstitial-hint {
   position: absolute;
   bottom: calc(3rem + env(safe-area-inset-bottom));
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.25);
-  letter-spacing: 0.08em;
+  z-index: 2;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0;
-  animation: hint-in 0.6s ease 2.5s forwards;
+  animation: hint-float 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
 }
 
-@keyframes hint-in {
-  from {
+@keyframes hint-float {
+  0% {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0);
   }

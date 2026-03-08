@@ -84,7 +84,7 @@ export const dummyStory: Story = {
       interstitial: {
         type: "image",
         content: "/assets/images/interstitial-1.jpg",
-        duration: 3,
+        duration: 6,
         atmosphere: {
           backgroundColor: "#000000",
           opacity: 1,
@@ -186,7 +186,7 @@ export const dummyStory: Story = {
       interstitial: {
         type: "text",
         content: "You climbed toward the light.",
-        duration: 2.5,
+        duration: 5,
         atmosphere: {
           backgroundColor: "#000000",
           opacity: 1,
