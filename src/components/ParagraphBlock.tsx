@@ -8,12 +8,13 @@ import "./ParagraphBlock.css";
 interface Props {
   paragraph: Paragraph;
   isActive: boolean;
+  scroller: HTMLElement | null;
   onEnterViewport: (id: string) => void;
   onExitViewport: (id: string) => void;
   onEffects: (effects: Effect[], keyPrefix: string) => void;
 }
 
-export function ParagraphBlock({ paragraph, isActive, onEnterViewport, onExitViewport, onEffects }: Props) {
+export function ParagraphBlock({ paragraph, isActive, scroller, onEnterViewport, onExitViewport, onEffects }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const timersRef = useRef<gsap.core.Tween[]>([]);
 
@@ -27,6 +28,7 @@ export function ParagraphBlock({ paragraph, isActive, onEnterViewport, onExitVie
 
     ScrollTrigger.create({
       trigger: ref.current,
+      scroller: scroller || undefined,
       start: "top 60%",
       end: "bottom 40%",
       onEnter: () => {
@@ -63,7 +65,7 @@ export function ParagraphBlock({ paragraph, isActive, onEnterViewport, onExitVie
         }
       },
     });
-  }, { scope: ref, dependencies: [paragraph] });
+  }, { scope: ref, dependencies: [paragraph, scroller] });
 
   return (
     <div

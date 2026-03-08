@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Story, Atmosphere, Interstitial, Effect } from "../types";
 import { playMusic } from "../audio/audioEngine";
 import type { MusicHandle } from "../audio/audioEngine";
@@ -24,6 +23,7 @@ export function ReadingExperience({ story, onBack }: Props) {
   const currentMusicRef = useRef<MusicHandle | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [scrollerReady, setScrollerReady] = useState(false);
   const rafRef = useRef<number>(0);
 
   // Build a lookup: paragraphId -> chapterId
@@ -59,16 +59,11 @@ export function ReadingExperience({ story, onBack }: Props) {
   // Track current chapter to detect chapter transitions
   const currentChapterRef = useRef<string | null>(null);
 
-  // Configure ScrollTrigger to use our scroll container
+  // Signal that the scroll container is mounted
   useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    ScrollTrigger.defaults({ scroller: el });
-    ScrollTrigger.refresh();
-
-    return () => {
-      ScrollTrigger.defaults({ scroller: undefined });
-    };
+    if (scrollRef.current) {
+      setScrollerReady(true);
+    }
   }, []);
 
   // Start theme music on mount
@@ -205,12 +200,13 @@ export function ReadingExperience({ story, onBack }: Props) {
       >
         <div className="reading-spacer" />
 
-        {story.chapters.map((chapter) =>
+        {scrollerReady && story.chapters.map((chapter) =>
           chapter.paragraphs.map((paragraph) => (
             <ParagraphBlock
               key={paragraph.id}
               paragraph={paragraph}
               isActive={activeParagraph === paragraph.id}
+              scroller={scrollRef.current}
               onEnterViewport={handleEnterViewport}
               onExitViewport={handleExitViewport}
               onEffects={handleEffects}
