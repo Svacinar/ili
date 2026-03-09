@@ -28,6 +28,7 @@ export function StorySelector({ stories, onSelectStory }: Props) {
     <div className="story-selector">
       <header className="selector-header">
         <h1 className="selector-logo">ILi</h1>
+        <span className="selector-divider" />
         <p className="selector-subtitle">Immersive Reading</p>
       </header>
 
@@ -39,14 +40,30 @@ export function StorySelector({ stories, onSelectStory }: Props) {
             onClick={() => handleSelect(story)}
             disabled={loading !== null}
           >
-            <div className="story-cover" style={{ backgroundImage: `url(${story.cover})` }} />
+            <div className="story-cover">
+              <div
+                className="story-cover-image"
+                style={{ backgroundImage: `url(${story.cover})` }}
+              />
+            </div>
             <div className="story-info">
+              <p className="story-chapter-count">
+                {story.chapters.length} {story.chapters.length === 1 ? "chapter" : "chapters"}
+              </p>
               <h2 className="story-title">{story.title}</h2>
-              <p className="story-author">{story.author}</p>
+              <p className="story-author">by {story.author}</p>
+              <p className="story-description">
+                A lighthouse keeper vanishes. The light keeps turning. You answer its call.
+              </p>
+              <div className="story-tap-prompt">
+                <span className="tap-prompt-line" />
+                <span className="tap-prompt-text">Tap to begin</span>
+              </div>
             </div>
             {loading === story.id && (
               <div className="story-loading">
                 <div className="loading-spinner" />
+                <span className="loading-text">Preparing</span>
               </div>
             )}
           </button>
@@ -54,13 +71,19 @@ export function StorySelector({ stories, onSelectStory }: Props) {
 
         {/* Coming soon placeholder */}
         <div className="story-card coming-soon">
-          <div className="story-cover placeholder" />
+          <div className="story-cover">
+            <div className="story-cover-image placeholder" />
+          </div>
           <div className="story-info">
             <h2 className="story-title">More stories</h2>
             <p className="story-author">Coming soon</p>
           </div>
         </div>
       </div>
+
+      <footer className="selector-footer">
+        <p className="selector-footer-text">crafted for immersion</p>
+      </footer>
     </div>
   );
 }

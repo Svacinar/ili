@@ -4,7 +4,7 @@ export const dummyStory: Story = {
   id: "lighthouse-at-dusk",
   title: "The Keeper's Last Light",
   author: "ILi Studio",
-  cover: "/assets/images/cover-lighthouse.jpg",
+  cover: "/assets/images/cover-lighthouse.svg",
   theme: { src: "/assets/audio/theme-dark.mp3", loop: true },
   chapters: [
     // ── Chapter 1: The Shore ────────────────────────────────────────────

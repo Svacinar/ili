@@ -1,10 +1,30 @@
-/* ─── Story Selector ─── Apple-native entry screen ─── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   Story Selector — Cinematic Noir Edition
+   Dark luxury editorial, literary atmosphere, staggered reveals
+   ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ── CSS Variables ──────────────────────────────────────────────────────── */
+:root {
+  --ss-bg: #08080a;
+  --ss-surface: #111114;
+  --ss-surface-hover: #18181c;
+  --ss-border: rgba(255, 255, 255, 0.06);
+  --ss-text: #e8e4df;
+  --ss-text-muted: #706b63;
+  --ss-text-dim: #4a4640;
+  --ss-accent: #c9a96e;
+  --ss-accent-dim: rgba(201, 169, 110, 0.15);
+  --ss-glow: rgba(201, 169, 110, 0.08);
+  --ss-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --ss-body: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+}
+
+/* ── Page Root ──────────────────────────────────────────────────────────── */
 .story-selector {
   min-height: 100dvh;
-  background-color: #f2f2f7;
-  padding-top: calc(60px + env(safe-area-inset-top));
-  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  background-color: var(--ss-bg);
+  padding-top: calc(env(safe-area-inset-top) + 20px);
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
   display: flex;
@@ -12,152 +32,423 @@
   align-items: center;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
-/* ─── Header ─── */
+/* Grain overlay for texture */
+.story-selector::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
 
+/* Subtle radial glow behind content */
+.story-selector::after {
+  content: "";
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120vw;
+  height: 60vh;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 169, 110, 0.04) 0%,
+    rgba(201, 169, 110, 0.01) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
 .selector-header {
   text-align: center;
-  margin-bottom: 48px;
+  margin-bottom: 56px;
+  padding-top: 48px;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: ss-fade-down 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
 }
 
 .selector-logo {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 42px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #000000;
+  font-family: var(--ss-serif);
+  font-size: 56px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--ss-text);
   margin: 0;
   line-height: 1;
+  text-shadow: 0 0 60px var(--ss-glow);
+}
+
+.selector-divider {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ss-accent) 20%,
+    var(--ss-accent) 80%,
+    transparent
+  );
+  margin: 16px auto;
+  opacity: 0.5;
 }
 
 .selector-subtitle {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  color: #8e8e93;
-  margin: 8px 0 0;
-  letter-spacing: 0.01em;
+  font-family: var(--ss-body);
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--ss-text-muted);
+  margin: 0;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
-/* ─── Story List ─── */
-
+/* ── Story List ─────────────────────────────────────────────────────────── */
 .story-list {
   width: 100%;
-  max-width: 480px;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 0 16px;
+  gap: 28px;
+  padding: 0 24px;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1;
 }
 
-/* ─── Story Card ─── */
-
+/* ── Story Card ─────────────────────────────────────────────────────────── */
 .story-card {
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
-  border: none;
-  border-radius: 16px;
+  border: 1px solid var(--ss-border);
+  border-radius: 12px;
   overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  background: var(--ss-surface);
   cursor: pointer;
   padding: 0;
   text-align: left;
   font-family: inherit;
   color: inherit;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s ease;
   outline: none;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 0 var(--ss-accent-dim);
+
+  /* Staggered entrance */
+  opacity: 0;
+  animation: ss-card-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.4s;
+}
+
+.story-card:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.story-card:nth-child(3) {
+  animation-delay: 0.8s;
 }
 
 .story-card:active:not(:disabled):not(.coming-soon) {
   transform: scale(0.97);
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  transition-duration: 0.1s;
+}
+
+@media (hover: hover) {
+  .story-card:hover:not(:disabled):not(.coming-soon) {
+    border-color: rgba(201, 169, 110, 0.2);
+    box-shadow:
+      0 8px 40px rgba(0, 0, 0, 0.5),
+      0 0 0 1px rgba(201, 169, 110, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .story-card:hover:not(:disabled):not(.coming-soon) .story-cover::after {
+    opacity: 1;
+  }
+
+  .story-card:hover:not(:disabled):not(.coming-soon) .story-cover-image {
+    transform: scale(1.04);
+  }
 }
 
 .story-card:focus-visible {
-  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.3), 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-color: var(--ss-accent);
+  box-shadow: 0 0 0 2px var(--ss-accent-dim), 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
 .story-card:disabled {
   cursor: default;
 }
 
-/* ─── Cover Image ─── */
-
+/* ── Cover Image ────────────────────────────────────────────────────────── */
 .story-cover {
+  position: relative;
   width: 100%;
-  height: 200px;
+  height: 260px;
+  overflow: hidden;
+  background-color: #0c0c10;
+}
+
+.story-cover-image {
+  width: 100%;
+  height: 100%;
   background-size: cover;
-  background-position: center;
+  background-position: center 35%;
   background-repeat: no-repeat;
-  background-color: #e5e5ea;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.story-cover.placeholder {
-  background-image: none;
-  background-color: #e5e5ea;
-}
-
-/* ─── Story Info ─── */
-
-.story-info {
-  padding: 16px;
-}
-
-.story-title {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  color: #000000;
-  margin: 0;
-  line-height: 1.25;
-}
-
-.story-author {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  color: #8e8e93;
-  margin: 4px 0 0;
-  line-height: 1.3;
-}
-
-/* ─── Coming Soon Card ─── */
-
-.story-card.coming-soon {
-  opacity: 0.4;
-  box-shadow: none;
-  border: 2px dashed #c7c7cc;
-  cursor: default;
+/* Bottom fade into card surface */
+.story-cover::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    to top,
+    var(--ss-surface) 0%,
+    rgba(17, 17, 20, 0.6) 40%,
+    transparent 100%
+  );
+  z-index: 1;
   pointer-events: none;
 }
 
-/* ─── Loading Overlay ─── */
+/* Light sweep on hover */
+.story-cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 55%,
+    transparent 80%
+  );
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: ss-light-sweep 4s ease-in-out infinite;
+}
 
+.story-cover.placeholder .story-cover-image {
+  background: linear-gradient(
+    135deg,
+    #13131a 0%,
+    #1a1a22 50%,
+    #111118 100%
+  );
+}
+
+/* ── Story Info ─────────────────────────────────────────────────────────── */
+.story-info {
+  padding: 20px 20px 24px;
+  position: relative;
+}
+
+.story-chapter-count {
+  font-family: var(--ss-body);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ss-accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  opacity: 0.7;
+}
+
+.story-title {
+  font-family: var(--ss-serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ss-text);
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.story-author {
+  font-family: var(--ss-body);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--ss-text-muted);
+  margin: 10px 0 0;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+.story-description {
+  font-family: var(--ss-body);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ss-text-dim);
+  margin: 12px 0 0;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+/* ── Tap prompt ─────────────────────────────────────────────────────────── */
+.story-tap-prompt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  opacity: 0;
+  animation: ss-fade-in 0.6s ease 1.2s forwards;
+}
+
+.tap-prompt-line {
+  width: 16px;
+  height: 1px;
+  background: var(--ss-accent);
+  opacity: 0.4;
+}
+
+.tap-prompt-text {
+  font-family: var(--ss-body);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ss-accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+/* ── Coming Soon Card ───────────────────────────────────────────────────── */
+.story-card.coming-soon {
+  opacity: 0;
+  animation: ss-card-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.04);
+  cursor: default;
+  pointer-events: none;
+  background: rgba(17, 17, 20, 0.5);
+}
+
+.story-card.coming-soon .story-cover {
+  height: 120px;
+}
+
+.story-card.coming-soon .story-info {
+  opacity: 0.3;
+}
+
+/* ── Loading Overlay ────────────────────────────────────────────────────── */
 .story-loading {
   position: absolute;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border-radius: 16px;
+  gap: 12px;
+  background: rgba(8, 8, 10, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
+  z-index: 10;
 }
 
 .loading-spinner {
-  width: 24px;
-  height: 24px;
-  border: 2px solid rgba(0, 0, 0, 0.08);
-  border-top-color: rgba(0, 0, 0, 0.5);
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid rgba(201, 169, 110, 0.15);
+  border-top-color: var(--ss-accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-family: var(--ss-body);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ss-text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.selector-footer {
+  margin-top: auto;
+  padding-top: 48px;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: ss-fade-in 0.8s ease 1s forwards;
+}
+
+.selector-footer-text {
+  font-family: var(--ss-body);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ss-text-dim);
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────── */
+@keyframes ss-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ss-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ss-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ss-light-sweep {
+  0%, 100% {
+    left: -100%;
+  }
+  50% {
+    left: 200%;
+  }
 }
 
 @keyframes spin {
@@ -166,28 +457,28 @@
   }
 }
 
-/* ─── Responsive refinements ─── */
-
+/* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 374px) {
   .selector-logo {
-    font-size: 36px;
+    font-size: 44px;
   }
-
   .story-cover {
-    height: 160px;
+    height: 200px;
+  }
+  .story-title {
+    font-size: 20px;
   }
 }
 
 @media (min-width: 768px) {
-  .story-selector {
-    padding-top: calc(80px + env(safe-area-inset-top));
-  }
-
   .selector-header {
-    margin-bottom: 56px;
+    padding-top: 64px;
+    margin-bottom: 64px;
   }
-
   .story-cover {
-    height: 240px;
+    height: 320px;
+  }
+  .story-list {
+    max-width: 440px;
   }
 }
