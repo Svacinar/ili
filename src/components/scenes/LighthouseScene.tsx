@@ -79,15 +79,22 @@ export function LighthouseScene({ width, height, phase }: Props) {
     startTimeRef.current = performance.now();
     fadeInRef.current = 0;
 
-    // Lighthouse geometry (right third of screen)
-    const lhBaseX = width * 0.62;
-    const lhTopX = width * 0.66;
-    const lhBaseWidth = width * 0.10;
-    const lhTopWidth = width * 0.05;
+    // Lighthouse geometry — stocky, realistic coastal lighthouse
+    const lhCenterX = width * 0.68;
+    const lhBaseWidth = width * 0.18;
+    const lhTopWidth = width * 0.10;
+    const lhBaseX = lhCenterX - lhBaseWidth * 0.5;
+    const lhTopX = lhCenterX - lhTopWidth * 0.5;
     const lhBottom = height * 0.68;
-    const lhTop = height * 0.22;
-    const lhLightY = lhTop - height * 0.01;
-    const lhLightX = lhTopX + lhTopWidth * 0.5;
+    const lhTop = height * 0.25;
+    const galleryWidth = lhTopWidth * 1.5;
+    const galleryX = lhCenterX - galleryWidth * 0.5;
+    const galleryHeight = height * 0.018;
+    const lanternWidth = lhTopWidth * 0.7;
+    const lanternX = lhCenterX - lanternWidth * 0.5;
+    const lanternTop = lhTop - height * 0.05;
+    const lhLightY = lanternTop + height * 0.015;
+    const lhLightX = lhCenterX;
 
     // Cliff geometry
     const cliffY = height * 0.70;
@@ -283,19 +290,78 @@ export function LighthouseScene({ width, height, phase }: Props) {
       ctx.fill();
 
       // ── 8. Lighthouse silhouette ─────────────────────────────────────
-      ctx.fillStyle = "#0a0c12";
+      const lhColor = "#0a0c12";
+      ctx.fillStyle = lhColor;
+
+      // Main tower — slightly curved taper
       ctx.beginPath();
-      // Tower — tapered rectangle
       ctx.moveTo(lhBaseX, lhBottom);
-      ctx.lineTo(lhTopX, lhTop);
-      // Dome on top
-      ctx.quadraticCurveTo(lhTopX + lhTopWidth * 0.5, lhTop - height * 0.03, lhTopX + lhTopWidth, lhTop);
-      ctx.lineTo(lhBaseX + lhBaseWidth, lhBottom);
+      // Left side — subtle inward curve
+      ctx.quadraticCurveTo(
+        lhBaseX + (lhTopX - lhBaseX) * 0.3, lhBottom + (lhTop - lhBottom) * 0.5,
+        lhTopX, lhTop
+      );
+      ctx.lineTo(lhTopX + lhTopWidth, lhTop);
+      // Right side — subtle inward curve
+      ctx.quadraticCurveTo(
+        lhBaseX + lhBaseWidth - (lhTopX - lhBaseX) * 0.3, lhBottom + (lhTop - lhBottom) * 0.5,
+        lhBaseX + lhBaseWidth, lhBottom
+      );
       ctx.closePath();
       ctx.fill();
 
-      // Gallery / railing at top (wider band)
-      ctx.fillRect(lhTopX - width * 0.008, lhTop, lhTopWidth + width * 0.016, height * 0.015);
+      // Gallery / observation deck (wider than tower top)
+      ctx.fillStyle = lhColor;
+      ctx.fillRect(galleryX, lhTop - galleryHeight, galleryWidth, galleryHeight);
+      // Gallery railing posts
+      const railingHeight = height * 0.012;
+      ctx.fillRect(galleryX, lhTop - galleryHeight - railingHeight, galleryWidth, height * 0.003);
+      // Railing vertical posts
+      for (let i = 0; i <= 6; i++) {
+        const postX = galleryX + (galleryWidth / 6) * i;
+        ctx.fillRect(postX - 0.5, lhTop - galleryHeight - railingHeight, 1, railingHeight);
+      }
+
+      // Lantern room (glass enclosure)
+      ctx.fillStyle = "#10131c";
+      ctx.beginPath();
+      ctx.moveTo(lanternX, lhTop - galleryHeight);
+      ctx.lineTo(lanternX, lanternTop + height * 0.01);
+      ctx.lineTo(lanternX + lanternWidth, lanternTop + height * 0.01);
+      ctx.lineTo(lanternX + lanternWidth, lhTop - galleryHeight);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dome / roof
+      ctx.fillStyle = lhColor;
+      ctx.beginPath();
+      ctx.moveTo(lanternX - width * 0.005, lanternTop + height * 0.01);
+      ctx.quadraticCurveTo(
+        lhCenterX, lanternTop - height * 0.015,
+        lanternX + lanternWidth + width * 0.005, lanternTop + height * 0.01
+      );
+      ctx.closePath();
+      ctx.fill();
+
+      // Finial / lightning rod
+      ctx.strokeStyle = lhColor;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(lhCenterX, lanternTop - height * 0.005);
+      ctx.lineTo(lhCenterX, lanternTop - height * 0.025);
+      ctx.stroke();
+
+      // Horizontal stripes on tower (painted bands)
+      ctx.fillStyle = "rgba(20, 24, 35, 0.4)";
+      const stripeCount = 3;
+      for (let i = 0; i < stripeCount; i++) {
+        const t = (i + 1) / (stripeCount + 1);
+        const stripeY = lhBottom + (lhTop - lhBottom) * t;
+        const stripeLeftX = lhBaseX + (lhTopX - lhBaseX) * t;
+        const stripeW = (lhBaseWidth - (lhBaseWidth - lhTopWidth) * t);
+        const stripeH = height * 0.015;
+        ctx.fillRect(stripeLeftX, stripeY - stripeH / 2, stripeW, stripeH);
+      }
 
       // ── 9. Beam glow at source ───────────────────────────────────────
       ctx.save();
