@@ -165,6 +165,43 @@ export function ReadingExperience({ story, onBack }: Props) {
     };
   }, []);
 
+  // Flat list of all paragraph IDs for arrow navigation
+  const allParagraphIds = useMemo(
+    () => story.chapters.flatMap((ch) => ch.paragraphs.map((p) => p.id)),
+    [story],
+  );
+
+  // Arrow key navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      if (currentInterstitial) return; // don't navigate during interstitials
+
+      e.preventDefault();
+      const currentIdx = activeParagraph
+        ? allParagraphIds.indexOf(activeParagraph)
+        : -1;
+
+      let targetIdx: number;
+      if (e.key === "ArrowDown") {
+        targetIdx = Math.min(currentIdx + 1, allParagraphIds.length - 1);
+      } else {
+        targetIdx = Math.max(currentIdx - 1, 0);
+      }
+
+      const targetId = allParagraphIds[targetIdx];
+      const el = scrollRef.current?.querySelector<HTMLElement>(
+        `[data-paragraph-id="${targetId}"]`,
+      );
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeParagraph, allParagraphIds, currentInterstitial]);
+
   // Back button handler
   const handleBack = useCallback(() => {
     if (currentMusicRef.current) {

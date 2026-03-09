@@ -70,6 +70,7 @@ export function ParagraphBlock({ paragraph, isActive, scroller, onEnterViewport,
   return (
     <div
       ref={ref}
+      data-paragraph-id={paragraph.id}
       className={`paragraph-block ${isActive ? "active" : ""}`}
       style={paragraph.style ? {
         color: paragraph.style.color,
