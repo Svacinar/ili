@@ -116,17 +116,20 @@ export function crossfadeMusic(
 ): MusicHandle | null {
   const audioCtx = getAudioContext();
   const now = audioCtx.currentTime;
+  // Small epsilon — exponentialRamp can't target exactly 0
+  const eps = 0.001;
 
-  // Fade out current
-  current.gainNode.gain.setValueAtTime(current.gainNode.gain.value, now);
-  current.gainNode.gain.linearRampToValueAtTime(0, now + duration);
-  current.source.stop(now + duration);
+  // Fade out current with exponential curve (sounds more natural)
+  const currentVal = Math.max(current.gainNode.gain.value, eps);
+  current.gainNode.gain.setValueAtTime(currentVal, now);
+  current.gainNode.gain.exponentialRampToValueAtTime(eps, now + duration);
+  current.source.stop(now + duration + 0.1);
 
-  // Fade in next
+  // Fade in next with exponential curve
   const next = playMusic(nextSrc, 0);
   if (!next) return null;
-  next.gainNode.gain.setValueAtTime(0, now);
-  next.gainNode.gain.linearRampToValueAtTime(volume, now + duration);
+  next.gainNode.gain.setValueAtTime(eps, now);
+  next.gainNode.gain.exponentialRampToValueAtTime(volume, now + duration);
 
   return next;
 }
@@ -136,9 +139,11 @@ export function crossfadeMusic(
 export function fadeOutAndStop(handle: MusicHandle, duration: number = 1.0): void {
   const audioCtx = getAudioContext();
   const now = audioCtx.currentTime;
+  const eps = 0.001;
 
+  const currentVal = Math.max(handle.gainNode.gain.value, eps);
   handle.gainNode.gain.cancelScheduledValues(now);
-  handle.gainNode.gain.setValueAtTime(handle.gainNode.gain.value, now);
-  handle.gainNode.gain.linearRampToValueAtTime(0, now + duration);
-  handle.source.stop(now + duration);
+  handle.gainNode.gain.setValueAtTime(currentVal, now);
+  handle.gainNode.gain.exponentialRampToValueAtTime(eps, now + duration);
+  handle.source.stop(now + duration + 0.1);
 }

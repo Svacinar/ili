@@ -216,7 +216,7 @@ export const dummyStory: Story = {
             {
               type: "changeMusic",
               src: "/assets/audio/theme-warm.mp3",
-              crossfade: 3,
+              crossfade: 6,
             },
           ],
           timers: [
@@ -416,7 +416,7 @@ export const dummyStory: Story = {
             {
               type: "changeMusic",
               src: "/assets/audio/theme-dark.mp3",
-              crossfade: 4,
+              crossfade: 8,
             },
             {
               type: "playSound",
@@ -645,7 +645,7 @@ export const dummyStory: Story = {
             {
               type: "changeMusic",
               src: "/assets/audio/theme-dark.mp3",
-              crossfade: 5,
+              crossfade: 8,
             },
           ],
         },
